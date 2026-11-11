@@ -139,3 +139,25 @@ test('bundled books migrate into saved libraries without replacing edits or dupl
   assert.equal(merged.length, starterTables.length + 1);
   assert.deepEqual(mergeBundledTables(merged), merged);
 });
+
+test('old book category names migrate to short labels without replacing saved edits',async()=>{
+  const {mergeBundledTables}=await import('../src/table-model.js');
+  const names=[
+    ["Knock knock! it's me...the goblin outside - Encounters to Inspire Book 1",'Knock knock!'],
+    ['Strange Growings On - Encounters to Inspire Book 2','Strange Growings On'],
+    ["Don't Touch That! - Encounters to Inspire Book 3","Don't Touch That!"],
+    ['Likely Suspects - Encounters to Inspire Book 4','Likely Suspects'],
+  ];
+  for(const [oldName,newName] of names){
+    const table=structuredClone(starterTables.find(t=>t.category===newName));
+    assert.ok(table,`bundled category ${newName}`);
+    table.category=oldName;table.rolls[0].rows[0].text='My saved edit';
+    const saved=mergeBundledTables([table]);
+    const migrated=saved.find(t=>t.id===table.id);
+    assert.equal(migrated.category,newName);
+    assert.equal(migrated.rolls[0].rows[0].text,'My saved edit');
+    assert.deepEqual(migrated.source,table.source);
+    assert.equal(saved.filter(t=>t.id===table.id).length,1);
+    assert.deepEqual(mergeBundledTables(saved),saved);
+  }
+});

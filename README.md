@@ -89,7 +89,8 @@ a random orientation inside the cup before the throw.
 
 The four supplied books by Ryan Imel add 48 tables (12 per book), including
 40 encounter generators, their D4 bonuses, and eight complete D100 lists.
-Categories use the supplied book titles without version labels. Book tables
+Categories use “Knock knock!”, “Strange Growings On”, “Don't Touch That!”, and
+“Likely Suspects”. Existing saved categories migrate to these shorter labels. Book tables
 include source page credits and bonus notes. Newly bundled tables appear in
 existing libraries without replacing saved edits or custom tables.
 

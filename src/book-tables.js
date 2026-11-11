@@ -3,7 +3,7 @@ export default [
   {
     "id": "eti-1-p2",
     "name": "Monster Motivations",
-    "category": "Knock knock! it's me...the goblin outside - Encounters to Inspire Book 1",
+    "category": "Knock knock!",
     "description": "D100 Monster Motivations.",
     "notes": "",
     "source": {
@@ -524,7 +524,7 @@ export default [
   {
     "id": "eti-1-p4",
     "name": "Knock, knock…",
-    "category": "Knock knock! it's me...the goblin outside - Encounters to Inspire Book 1",
+    "category": "Knock knock!",
     "description": "The knock was almost too soft to hear. The clenched little fist rapped again, and a small voice croaked out “it’s me… the goblin outside…” The little goblin named NAME is here to ask for A FAVOR. But this goblin ACTUALLY…",
     "notes": "Bonus: The goblin is d4: 1. stinky 2. caked in mud 3. very hungry 4. telling jokes (badly)\nBonus: Two goblins at the door! Roll again, each wants something different…",
     "source": {
@@ -746,7 +746,7 @@ export default [
   {
     "id": "eti-1-p6",
     "name": "Newborn Terror",
-    "category": "Knock knock! it's me...the goblin outside - Encounters to Inspire Book 1",
+    "category": "Knock knock!",
     "description": "That was an intense boss fight! At least it’s over… Just then the body of the boss monster cracks open and from within emerges SOMETHING AWFUL. This new threat immediately TAKES ACTION.",
     "notes": "Bonus 1: What emerges seems d4: 1. to laugh 2. surprised 3. familiar 4. to weep\nBonus 2: The next boss fight will end the same way…",
     "source": {
@@ -921,7 +921,7 @@ export default [
   {
     "id": "eti-1-p8",
     "name": "Ire of the Empty Nest",
-    "category": "Knock knock! it's me...the goblin outside - Encounters to Inspire Book 1",
+    "category": "Knock knock!",
     "description": "The party couldn’t resist stealing WHAT THEY STOLE. They just didn’t realize SUCH A THREAT would be after them as a result…",
     "notes": "Bonus 1: What they took is d4: 1. trackable 2. a trap 3. talking 4. cursed\nBonus 2: Reverse it! The threat is asking for help stealing a particular treasure…",
     "source": {
@@ -1096,7 +1096,7 @@ export default [
   {
     "id": "eti-1-p10",
     "name": "“Where are you taking us?!”",
-    "category": "Knock knock! it's me...the goblin outside - Encounters to Inspire Book 1",
+    "category": "Knock knock!",
     "description": "What a beautiful day! Perfect for a lovely walk– All of a sudden, the party is scooped up by a SURPRISE THREAT without warning. Soon enough they find out they were grabbed because REASON.",
     "notes": "Bonus 1: The journey d4: 1. takes hours 2. is interrupted 3. is illusory 4. is peaceful\nBonus 2: Roll for a second SURPRISE THREAT. This one tries to save the party.",
     "source": {
@@ -1271,7 +1271,7 @@ export default [
   {
     "id": "eti-1-p12",
     "name": "Unsettling Sounds",
-    "category": "Knock knock! it's me...the goblin outside - Encounters to Inspire Book 1",
+    "category": "Knock knock!",
     "description": "Everyone stopped to listen to the sound of AWFUL SOUND coming from NEARBY. Turns out the sound was ultimately caused by A SURPRISE.",
     "notes": "Bonus 1: The sound comes d4: 1. at midnight 2. ever closer 3. like music 4. each full moon\nBonus 2: Roll another d12 NEARBY, because A SURPRISE is trying to go there.",
     "source": {
@@ -1513,7 +1513,7 @@ export default [
   {
     "id": "eti-1-p16",
     "name": "Out of the Portal",
-    "category": "Knock knock! it's me...the goblin outside - Encounters to Inspire Book 1",
+    "category": "Knock knock!",
     "description": "Even the cultists were shocked when out of the portal came SUCH A THING. After all, the ritual instructions were clear. They said it would be THE CONJURED!",
     "notes": "Bonus 1: They also pull the party through the portal!\nBonus 2: Roll a second SUCH A THING. It’s here to help defeat the first one!",
     "source": {
@@ -1661,7 +1661,7 @@ export default [
   {
     "id": "eti-1-p18",
     "name": "“Sure, it’s cute now…”",
-    "category": "Knock knock! it's me...the goblin outside - Encounters to Inspire Book 1",
+    "category": "Knock knock!",
     "description": "Sure, it’s cute now! That’s why the party keeps feeding it. Look at those cute FEATURES. Too bad it eats NOT FOOD. Also it stopped being cute as soon as it DID THAT THING.",
     "notes": "Bonus 1: Every day, re-roll d12 NOT FOOD. It’s cravings are changing!\nBonus 2: After d20 days it transforms into its humanoid form. The curse is broken!",
     "source": {
@@ -1983,7 +1983,7 @@ export default [
   {
     "id": "eti-1-p20",
     "name": "New Roommates",
-    "category": "Knock knock! it's me...the goblin outside - Encounters to Inspire Book 1",
+    "category": "Knock knock!",
     "description": "The party’s cleaned out its share of giant rats. That would be a breeze right now! This house is full of NOT GIANT RATS. Apparently they showed up after the owner brought SOMETHING ODD home with them.",
     "notes": "Bonus 1: The SOMETHING ODD came from a d4: 1. market 2. beach 3. tomb 4. contest\nBonus 2: Soon the NOT GIANT RATS will claim it was actually their house first.",
     "source": {
@@ -2158,7 +2158,7 @@ export default [
   {
     "id": "eti-1-p22",
     "name": "Dead Around Town",
-    "category": "Knock knock! it's me...the goblin outside - Encounters to Inspire Book 1",
+    "category": "Knock knock!",
     "description": "Folks noticed the ODDITIES around town long before they saw the undead MONSTER. Looks like the newest member of town is a necromancer trying to ENACT A PLAN.",
     "notes": "Bonus 1: The necromancer was d4: 1. new to town 2. possessed 3. the priest 4. in love\nBonus 2: The necromancer was following detailed instructions on elegant parchment.",
     "source": {
@@ -2400,7 +2400,7 @@ export default [
   {
     "id": "eti-1-p24",
     "name": "“They sent it where?!”",
-    "category": "Knock knock! it's me...the goblin outside - Encounters to Inspire Book 1",
+    "category": "Knock knock!",
     "description": "The mage really impressed everyone when they conjured SUCH WEIRDNESS. No doubt they’re creative! But also a bit careless. The mage sent them off to UH-OH so help was called for.",
     "notes": "Bonus 1: The mage was d4: 1. distracted 2. blackmailed 3. curious 4. nefarious",
     "source": {
@@ -2575,7 +2575,7 @@ export default [
   {
     "id": "eti-1-p26",
     "name": "Valuable Monster Parts",
-    "category": "Knock knock! it's me...the goblin outside - Encounters to Inspire Book 1",
+    "category": "Knock knock!",
     "description": "D100 Valuable Monster Parts.",
     "notes": "",
     "source": {
@@ -3096,7 +3096,7 @@ export default [
   {
     "id": "eti-2-p2",
     "name": "Mysterious Questions",
-    "category": "Strange Growings On - Encounters to Inspire Book 2",
+    "category": "Strange Growings On",
     "description": "D100 Mysterious Questions.",
     "notes": "",
     "source": {
@@ -3617,7 +3617,7 @@ export default [
   {
     "id": "eti-2-p4",
     "name": "Strange Growings On",
-    "category": "Strange Growings On - Encounters to Inspire Book 2",
+    "category": "Strange Growings On",
     "description": "Strange things have been growing up out of the ground in town. Most notably the ODD GROWTH. It seems to react strongly to STIMULI. And it seems a STRANGE SOMEONE is responsible.",
     "notes": "Bonus: The STIMULI cause it to d4: 1. grow rapidly 2. lash out 3. wither away 4. relocate\nBonus: Townsfolk d4: 1. are oblivious 2. welcome the growth 3. left 4. blame the party",
     "source": {
@@ -3886,7 +3886,7 @@ export default [
   {
     "id": "eti-2-p6",
     "name": "Ruined for Life",
-    "category": "Strange Growings On - Encounters to Inspire Book 2",
+    "category": "Strange Growings On",
     "description": "While traveling to their destination, the party stumbles across the ruins of a WEIRD SIGHT. It’s particularly off-putting that it’s GETTING WEIRDER.",
     "notes": "Bonus: Walking away, the party d4: 1. forgets 2. returns 3. is cursed 4. is pursued\nBonus: A voice calls out d4: 1. welcomingly 2. with a request 3. threateningly 4. in fear",
     "source": {
@@ -4088,7 +4088,7 @@ export default [
   {
     "id": "eti-2-p8",
     "name": "The Quiet Camp",
-    "category": "Strange Growings On - Encounters to Inspire Book 2",
+    "category": "Strange Growings On",
     "description": "The party pokes around an abandoned hunter’s camp. They find a CURIOSITY and are unnerved. Then SOMEONE approaches, and everything becomes clearer because they DO A THING.",
     "notes": "Bonus: At the camp they find d4: 1. gold 2. magic arrows 3. a map 4. magic armor\nBonus: That SOMEONE was once a d4: 1. relative 2. hero 3. god 4. sworn enemy",
     "source": {
@@ -4357,7 +4357,7 @@ export default [
   {
     "id": "eti-2-p10",
     "name": "All Are Welcome!",
-    "category": "Strange Growings On - Encounters to Inspire Book 2",
+    "category": "Strange Growings On",
     "description": "The new religious temple is freaking everyone out. They follow the god of VALUES and UH-OH. And it’s really troubling specifically when they PERFORM THEIR RITUALS.",
     "notes": "Bonus: To them, the party’s d4: 1. recruitable 2. damned 3. a holy trial 4. insignificant\nBonus: Turns out their god is d4: 1. pleased 2. angered 3. an illusion 4. a trick",
     "source": {
@@ -4626,7 +4626,7 @@ export default [
   {
     "id": "eti-2-p12",
     "name": "Magic in the Sky",
-    "category": "Strange Growings On - Encounters to Inspire Book 2",
+    "category": "Strange Growings On",
     "description": "The truly captivating thing about the mage’s tower was how PECULIAR IT IS. This would help with the mage’s ultimate goal, which was to finally be able to ACHIEVE A THING.",
     "notes": "Bonus: About ACHIEVE A THING, the mage is d4: 1. guilty 2. discreet 3. desperate 4. proud\nBonus: A second mage tries to prevent ACHIEVE A THING. It’s a wizard fight!",
     "source": {
@@ -4801,7 +4801,7 @@ export default [
   {
     "id": "eti-2-p16",
     "name": "Tempting Voyage",
-    "category": "Strange Growings On - Encounters to Inspire Book 2",
+    "category": "Strange Growings On",
     "description": "Before leaving, the grizzled captain warned them of a dangerous island where %#!* HAPPENS. The water that way is TROUBLING. But folks still try because it’s the only place to find the ONE & ONLY.",
     "notes": "Bonus: The island is populated by d4: 1. barbarians 2. shipwrecked 3. dead 4. giant lizards\nBonus: The island guide’s looking for a d4: 1. castaway 2. treasure 3. hole 4. soul",
     "source": {
@@ -5070,7 +5070,7 @@ export default [
   {
     "id": "eti-2-p18",
     "name": "To Tell a Tale",
-    "category": "Strange Growings On - Encounters to Inspire Book 2",
+    "category": "Strange Growings On",
     "description": "Everyone loves a tall tale. One popular urban legend says WILD STUFF. Even crazier, the truth of the legend is it’s ACTUALLY.",
     "notes": "Bonus: The party learns of the story from a d4: 1. stage play 2. drunk 3. book 4. nightmare\nBonus: Keeping it hidden is the d4: 1. assassin’s guild 2. king’s guard 3. lich 4. gods",
     "source": {
@@ -5272,7 +5272,7 @@ export default [
   {
     "id": "eti-2-p20",
     "name": "Song of a Lifetime",
-    "category": "Strange Growings On - Encounters to Inspire Book 2",
+    "category": "Strange Growings On",
     "description": "Anyone who hears this one particular song FEELS IT. Rumor has it the composer IS ECCENTRIC, though they are, for the moment, ELUSIVE.",
     "notes": "Bonus: It will soon be played at a d4: 1. coronation 2. funeral 3. school 4. wedding\nBonus: The song’s music sheets are d4: 1. leather 2. gold 3. ethereal 4. leaves",
     "source": {
@@ -5541,7 +5541,7 @@ export default [
   {
     "id": "eti-2-p22",
     "name": "Wanted!",
-    "category": "Strange Growings On - Encounters to Inspire Book 2",
+    "category": "Strange Growings On",
     "description": "One bounty stands out! It’s for THEM, REALLY and offers a lot of gold because they’re HIGH PROFILE.",
     "notes": "Bonus: They find the bounty sheet in d4: 1. their room 2. loot 3. a bottle 4. a trade\nBonus: Roll two sets, and the party has to pick which one to pursue. Make it matter!",
     "source": {
@@ -5716,7 +5716,7 @@ export default [
   {
     "id": "eti-2-p24",
     "name": "All Over the Canvas",
-    "category": "Strange Growings On - Encounters to Inspire Book 2",
+    "category": "Strange Growings On",
     "description": "Folks lined up to see new art display. It raised eyebrows how their ART LOOKED because the artist INNOVATED. They ran when the art MOVED THEM.",
     "notes": "Bonus: The artist seems d4: 1. clueless 2. uncaring 3. devastated 4. corrupt",
     "source": {
@@ -5958,7 +5958,7 @@ export default [
   {
     "id": "eti-2-p26",
     "name": "Clue Locations",
-    "category": "Strange Growings On - Encounters to Inspire Book 2",
+    "category": "Strange Growings On",
     "description": "D100 Clue Locations.",
     "notes": "",
     "source": {
@@ -6479,7 +6479,7 @@ export default [
   {
     "id": "eti-3-p2",
     "name": "Magical Trinkets",
-    "category": "Don't Touch That! - Encounters to Inspire Book 3",
+    "category": "Don't Touch That!",
     "description": "D100 Magical Trinkets.",
     "notes": "",
     "source": {
@@ -7000,7 +7000,7 @@ export default [
   {
     "id": "eti-3-p4",
     "name": "Don’t Touch That!",
-    "category": "Don't Touch That! - Encounters to Inspire Book 3",
+    "category": "Don't Touch That!",
     "description": "Of course that magic item was never going to be safe to use. It came from YOU KNOW WHERE! Plus, it’s always ACTING STRANGELY.",
     "notes": "Bonus: The party acquired the item via d4: 1. theft / 2. trade / 3. looting / 4. payment\nBonus: They must travel to d12 YOU KNOW WHERE to dispel the curse.",
     "source": {
@@ -7175,7 +7175,7 @@ export default [
   {
     "id": "eti-3-p6",
     "name": "Awe-Inspiring",
-    "category": "Don't Touch That! - Encounters to Inspire Book 3",
+    "category": "Don't Touch That!",
     "description": "The relic is awe-inspiring, how it BEHAVES. It’s safe now at the PLACE YOU KNOW, but came from the PLACE YOU DON’T.",
     "notes": "Bonus 1: The relic has a d4: 1. twin / 2. living creator / 3. destiny / 4. soul\nBonus 2: The relic is the only way to gain access to d12 ELSEWHERE.",
     "source": {
@@ -7417,7 +7417,7 @@ export default [
   {
     "id": "eti-3-p8",
     "name": "Don’t Smell the Flowers",
-    "category": "Don't Touch That! - Encounters to Inspire Book 3",
+    "category": "Don't Touch That!",
     "description": "Wildflowers make great components, especially the ones the botanist found WAY OUT THERE. They cause both POSSIBLE HARM and DEFINITE HARM.",
     "notes": "Bonus: Items made with it attract d4: 1. monsters / 2. curses / 3. botanists / 4. the rot\nBonus: Roll two. One to make a poison, and the other to be the antidote.",
     "source": {
@@ -7659,7 +7659,7 @@ export default [
   {
     "id": "eti-3-p10",
     "name": "Bad Omen",
-    "category": "Don't Touch That! - Encounters to Inspire Book 3",
+    "category": "Don't Touch That!",
     "description": "We had a bad feeling when we spotted the OMINOUS TREASURE. But we knew things were really serious when it was used to RUIN EVERYTHING.",
     "notes": "Bonus: It’s triggered by the d4: 1. moon / 2. chants / 3. king’s death / 4. green flames\nBonus: It’s owned by d4: 1. simple crooks / 2. scholars / 3. orphans / 4. pirates",
     "source": {
@@ -7861,7 +7861,7 @@ export default [
   {
     "id": "eti-3-p12",
     "name": "Master’s Work",
-    "category": "Don't Touch That! - Encounters to Inspire Book 3",
+    "category": "Don't Touch That!",
     "description": "The only evidence of their life’s work was the MASTERPIECE they left behind. It was to be used FOR A GRAND PURPOSE.",
     "notes": "Bonus: The work was yet to be d4: 1. finished / 2. auctioned / 3. discovered / 4. tested\nBonus: Their protege was working against them. (Roll again!)",
     "source": {
@@ -8036,7 +8036,7 @@ export default [
   {
     "id": "eti-3-p15",
     "name": "A Job Well Done",
-    "category": "Don't Touch That! - Encounters to Inspire Book 3",
+    "category": "Don't Touch That!",
     "description": "In addition to payment for the quest, the party was given A MOST VALUABLE TRINKET. Supposedly it was once used to help someone ACCOMPLISH GREAT THINGS.",
     "notes": "Bonus: This trinket was d4: 1. part of a set / 2. cursed / 3. used by a god / 4. just made\nBonus: The trinket came with a d4: 1. contract / 2. nametag / 3. threat / 4. warning",
     "source": {
@@ -8238,7 +8238,7 @@ export default [
   {
     "id": "eti-3-p17",
     "name": "Potions for Sale!",
-    "category": "Don't Touch That! - Encounters to Inspire Book 3",
+    "category": "Don't Touch That!",
     "description": "The traveling merchant held up a potion. “Believe it or not, it’s A WONDER in a bottle! But be careful, drink too much and you’ll REGRET IT!”",
     "notes": "Bonus: Best part! It only costs you d4: 1. 1 silver / 2. 500 gold / 3. a favor / 4. a secret\nBonus: Roll a second potion. One acts as the antidote to the other!",
     "source": {
@@ -8413,7 +8413,7 @@ export default [
   {
     "id": "eti-3-p19",
     "name": "And Stylish, Too!",
-    "category": "Don't Touch That! - Encounters to Inspire Book 3",
+    "category": "Don't Touch That!",
     "description": "This GARMENT is invaluable! The fabric is from A FARAWAY PLACE. Wearing it grants you a UNIQUE POWER.",
     "notes": "Bonus: The item was made by a d4: 1. traitor / 2. child / 3. widow / 4. hired killer\nBonus: Stronger when paired with matching d4: 1. blade / 2. wand / 3. belt / 4. satchel",
     "source": {
@@ -8682,7 +8682,7 @@ export default [
   {
     "id": "eti-3-p21",
     "name": "Worth Talking About",
-    "category": "Don't Touch That! - Encounters to Inspire Book 3",
+    "category": "Don't Touch That!",
     "description": "That TALKATIVE KEEPSAKE spooked us when it finally spoke up! Turns out it was just A DISEMBODIED VOICE.",
     "notes": "Bonus: The voice you hear is d4: 1. in code / 2. angry / 3. rhyming / 4. familiar\nBonus: Roll another keepsake. The trapped voices are arguing with each other!",
     "source": {
@@ -8857,7 +8857,7 @@ export default [
   {
     "id": "eti-3-p23",
     "name": "Little Scouts",
-    "category": "Don't Touch That! - Encounters to Inspire Book 3",
+    "category": "Don't Touch That!",
     "description": "Some people may give us weird looks, but every time this new TOOL OF OURS decides to ALERT we know we’ll find CURIOSITIES nearby.",
     "notes": "Bonus: The item was found in a d4: 1. museum / 2. grave / 3. well / 4. tavern\nBonus: When it’s used it d4: 1. crumbles / 2. complains / 3. attracts bugs / 4. heals",
     "source": {
@@ -9126,7 +9126,7 @@ export default [
   {
     "id": "eti-3-p25",
     "name": "Unusual Item Price Tag",
-    "category": "Don't Touch That! - Encounters to Inspire Book 3",
+    "category": "Don't Touch That!",
     "description": "D100 Unusual Item Price Tag.",
     "notes": "",
     "source": {
@@ -9647,7 +9647,7 @@ export default [
   {
     "id": "eti-4-p2",
     "name": "Crimes Committed",
-    "category": "Likely Suspects - Encounters to Inspire Book 4",
+    "category": "Likely Suspects",
     "description": "D100 Crimes Committed.",
     "notes": "",
     "source": {
@@ -10168,7 +10168,7 @@ export default [
   {
     "id": "eti-4-p4",
     "name": "Likely Suspects",
-    "category": "Likely Suspects - Encounters to Inspire Book 4",
+    "category": "Likely Suspects",
     "description": "The sheriff considers the TOWNSPERSON WE KNOW a suspect since they were BEING SUSPICIOUS. Only we are aware of their SECRET…",
     "notes": "Bonus: They said they would d4: 1. pay us / 2. blame us / 3. disappear / 4. fight back\nBonus: We need to d4: 1. hide them / 2. eliminate them / 3. turn them in / 4. join them",
     "source": {
@@ -10437,7 +10437,7 @@ export default [
   {
     "id": "eti-4-p6",
     "name": "Carry a Big Stick",
-    "category": "Likely Suspects - Encounters to Inspire Book 4",
+    "category": "Likely Suspects",
     "description": "Everyone fears the brutish TOUGH GUY who TURNS HEADS. But their SCALLYWAG friend’s scarier when they LASH OUT.",
     "notes": "Bonus: They both work for a d4: 1. guild / 2. temple / 3. cult / 4. warlord\nBonus: They are both paid in d4: 1. tattoos / 2. gold bars / 3. ale / 4. info",
     "source": {
@@ -10773,7 +10773,7 @@ export default [
   {
     "id": "eti-4-p8",
     "name": "Haunted Purpose",
-    "category": "Likely Suspects - Encounters to Inspire Book 4",
+    "category": "Likely Suspects",
     "description": "Whatever you do, beware the SPOOKY HAUNT. The ghost of a LIFE CUT SHORT waits there, focused on their UNFINISHED BUSINESS.",
     "notes": "Bonus: It appears when it’s d4: 1. raining / 2. hungry / 3. quiet / 4. angry\nBonus: It attracts d4: 1. secrets / 2. the doomed / 3. portals / 4. killers",
     "source": {
@@ -11042,7 +11042,7 @@ export default [
   {
     "id": "eti-4-p10",
     "name": "Charming Act",
-    "category": "Likely Suspects - Encounters to Inspire Book 4",
+    "category": "Likely Suspects",
     "description": "The scam artist charmed the crowd when they CONNED THEM in order to get their VALUABLES. Good thing someone noticed the DEAD GIVEAWAY.",
     "notes": "Bonus: They travel by d4: 1. moonlight / 2. eagle / 3. another name / 4. hitchhiking\nBonus: They’re in trouble with the d4: 1. gods / 2. next town over / 3. fae / 4. djinn",
     "source": {
@@ -11311,7 +11311,7 @@ export default [
   {
     "id": "eti-4-p12",
     "name": "Once a Folk Hero…",
-    "category": "Likely Suspects - Encounters to Inspire Book 4",
+    "category": "Likely Suspects",
     "description": "The town adored the hero when they DID A GREAT THING. But the hero lost everything when they DID A BAD THING.",
     "notes": "Bonus: The town’s d4: 1. bridge / 2. festival / 3. council / 4. export / is named after them.\nBonus: They were secretly d4: 1. possessed / 2. spiteful / 3. pretending / 4. a trial",
     "source": {
@@ -11513,7 +11513,7 @@ export default [
   {
     "id": "eti-4-p15",
     "name": "Good, Hardworking, & Dishonest",
-    "category": "Likely Suspects - Encounters to Inspire Book 4",
+    "category": "Likely Suspects",
     "description": "Nobody would have suspected the SHOP OWNER who runs this HOLE IN THE WALL of using it as a front to DO SHADY STUFF.",
     "notes": "Bonus: The shop’s frequented by d4: 1. nobles / 2. fairies / 3. bad luck / 4. weres\nBonus: It’s because the owner was d4: 1. tricked / 2. dying / 3. once a god / 4. afraid",
     "source": {
@@ -11782,7 +11782,7 @@ export default [
   {
     "id": "eti-4-p17",
     "name": "Just This Once",
-    "category": "Likely Suspects - Encounters to Inspire Book 4",
+    "category": "Likely Suspects",
     "description": "We shouldn’t trust them. But the SCOUNDREL is still fun to have around. Plus, their hunch about the WILD IDEA THEY HAD turned out to be true!",
     "notes": "Bonus: They are always losing their d4: 1. shoes / 2. sleep / 3. copper / 4. books\nBonus: Rumor is they are wanted for d4: 1. theft / 2. arson / 3. murder / 4. treason",
     "source": {
@@ -11984,7 +11984,7 @@ export default [
   {
     "id": "eti-4-p19",
     "name": "One to Look Up To",
-    "category": "Likely Suspects - Encounters to Inspire Book 4",
+    "category": "Likely Suspects",
     "description": "The trainee has potential! But they might need a better mentor than THEIR WEIRD RELATIVE can be. Especially since they taught them how to BEND THE RULES.",
     "notes": "Bonus: The trainee is feeling d4: 1. guilt / 2. rage / 3. paranoid / 4. ambitious\nBonus: Their relative works for a d4: 1. vampire / 2. warlord / 3. giant / 4. secret society",
     "source": {
@@ -12186,7 +12186,7 @@ export default [
   {
     "id": "eti-4-p21",
     "name": "Worth It?",
-    "category": "Likely Suspects - Encounters to Inspire Book 4",
+    "category": "Likely Suspects",
     "description": "That family is very important! They can even DO GREAT STUFF. But rumor has it, that power cost them SOMETHING BIG.",
     "notes": "Bonus: They were once d4: 1. poor / 2. famous / 3. conjured / 4. tricked\nBonus: Their ability came from a d4: 1. fae meal / 2. ocean god / 3. dream / 4. shop",
     "source": {
@@ -12388,7 +12388,7 @@ export default [
   {
     "id": "eti-4-p23",
     "name": "Funny People",
-    "category": "Likely Suspects - Encounters to Inspire Book 4",
+    "category": "Likely Suspects",
     "description": "Everyone in town always laughed at their PECULIAR TRAIT. But the town stopped laughing when they DID THAT THING.",
     "notes": "Bonus: The town now felt d4: 1. grateful / 2. afraid / 3. angry / 4. envious\nBonus: Then the whole town gained a PECULIAR TRAIT.",
     "source": {
@@ -12563,7 +12563,7 @@ export default [
   {
     "id": "eti-4-p25",
     "name": "Also Known As",
-    "category": "Likely Suspects - Encounters to Inspire Book 4",
+    "category": "Likely Suspects",
     "description": "D100 Also Known As.",
     "notes": "",
     "source": {

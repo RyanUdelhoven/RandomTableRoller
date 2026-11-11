@@ -1,4 +1,5 @@
 import bookTables from './book-tables.js';
+const categoryAliases = new Map([["Knock knock! it's me...the goblin outside - Encounters to Inspire Book 1", "Knock knock!"], ["Strange Growings On - Encounters to Inspire Book 2", "Strange Growings On"], ["Don't Touch That! - Encounters to Inspire Book 3", "Don't Touch That!"], ["Likely Suspects - Encounters to Inspire Book 4", "Likely Suspects"]]);
 export const supportedDice = [4, 6, 8, 10, 12, 20];
 export const tableDice = [...supportedDice, 100];
 export const categories = ['Encounters', 'NPCs', 'Treasure', 'Other', ...new Set(bookTables.map(table => table.category))];
@@ -66,7 +67,8 @@ export function validateSavedTables(value) {
   if (!Array.isArray(value) || value.length > 200) throw new Error('Invalid table library.');
   const ids = new Set();
   return value.map(table => {
-    if (!table || typeof table.id !== 'string' || ids.has(table.id) || typeof table.name !== 'string' || !table.name.trim() || table.name.length > 100 || !categories.includes(table.category)) throw new Error('Invalid saved table.');
+    const category = categoryAliases.get(table?.category) ?? table?.category;
+    if (!table || typeof table.id !== 'string' || ids.has(table.id) || typeof table.name !== 'string' || !table.name.trim() || table.name.length > 100 || !categories.includes(category)) throw new Error('Invalid saved table.');
     ids.add(table.id);
     // Existing single-roll tables keep their original entries during migration.
     const source = table.rolls ?? [{ id: `${table.id}:result`, label: 'Result', sides: table.sides, rows: table.rows }];
@@ -79,7 +81,7 @@ export function validateSavedTables(value) {
       return { id: roll.id, label: roll.label, sides: roll.sides, rows: parseRows(rowsToText(roll.rows), roll.sides) };
     });
     if (rolls.reduce((count, roll) => count + (roll.sides === 100 ? 2 : 1), 0) > 12) throw new Error('A table can load at most 12 dice.');
-    return { id: table.id, name: table.name, category: table.category, description: typeof table.description === 'string' ? table.description.slice(0, 2000) : '',
+    return { id: table.id, name: table.name, category, description: typeof table.description === 'string' ? table.description.slice(0, 2000) : '',
       notes: typeof table.notes === 'string' ? table.notes.slice(0, 4000) : '',
       ...(table.source ? { source: { book: String(table.source.book), page: Number(table.source.page), author: String(table.source.author) } } : {}), rolls };
   });
