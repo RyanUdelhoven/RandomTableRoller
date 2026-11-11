@@ -1,7 +1,8 @@
 import './tables.css';
 import { starterTables, categories, tableDice, mergeBundledTables, parseRows, rowsToText, rangeLabel, validateSavedTables, buildRollPlan, resolveRollPlan } from './table-model.js';
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const storageKey = 'good-fortune.tables.v1';
+const storageKey = 'random-table-roller.tables.v1';
+const legacyStorageKey = 'good-fortune.tables.v1';
 const icons = { 'Dice picker':'⚄', 'All tables':'▦', Encounters:'⌖', NPCs:'♧', Treasure:'◇', Other:'✳' };
 
 export function mountTables(api) {
@@ -9,7 +10,7 @@ export function mountTables(api) {
   let tables = structuredClone(starterTables), route = 'All tables', selectedId = null, search = '', busy = false, rollPhase = 'idle', notice = '', editingId = null;
   let loadedPlan = null, pending = null, resolved = null, resultPage = 0;
   try {
-    const saved = localStorage.getItem(storageKey);
+    const saved = localStorage.getItem(storageKey) ?? localStorage.getItem(legacyStorageKey);
     if (saved) {
       tables = mergeBundledTables(JSON.parse(saved).tables);
     }

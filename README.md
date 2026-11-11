@@ -1,4 +1,4 @@
-# Good Fortune — TTRPG workbench
+# RandomTableRoller — TTRPG workbench
 
 A local random-table workbench with real 3D dice, built with Three.js, cannon-es, and Vite.
 
@@ -97,3 +97,27 @@ existing libraries without replacing saved edits or custom tables.
 A D100 roll loads two D10s assigned as tens and units before rolling. Face 10
 counts as digit 0, and 00 means 100. The result shows the combined D100 lookup
 alongside the units die. The maximum remains 12 physical dice per table.
+
+## Coulson
+
+With Coulson running and dependencies installed, open
+http://randomtableroller.coulson.local:18080/ to start RandomTableRoller automatically.
+Coulson runs the Vite development server on a dynamically allocated loopback port.
+The Procfile uses the installed Codex Node 24 runtime explicitly because the
+system Node 20.3 cannot run Vite 7. Update that path if the runtime moves.
+The project directory is `/Users/ryanudelhoven/development/projects/RandomTableRoller`.
+
+```sh
+ln -s /Users/ryanudelhoven/development/projects/RandomTableRoller ~/.coulson/randomtableroller
+coulson scan
+coulson stop randomtableroller
+coulson logs randomtableroller
+```
+
+Tables persist in browser local storage for each origin. The new storage key is
+`random-table-roller.tables.v1`; existing `good-fortune.tables.v1` data remains readable
+on the same origin. Tables saved on localhost do not automatically transfer to the
+Coulson domain. Keep the original browser data until you have copied needed tables.
+
+To unregister, stop this app, remove only `~/.coulson/randomtableroller`, and run
+`coulson scan`. This does not remove project files or browser data.
