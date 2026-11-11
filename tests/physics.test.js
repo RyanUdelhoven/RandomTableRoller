@@ -137,17 +137,13 @@ test('random starting rotations are normalized and distribute directions evenly'
   for(let j=0;j<3;j++){assert.ok(Math.abs(sums[j]/10000)<.025);assert.ok(Math.abs(squares[j]/10000-1/3)<.025);}
 });
 
-test('bounce control updates dice, walls, and floor together without changing friction',()=>{
-  const {world,physicsMaterial,wallMaterial,setBounce}=createPhysicsWorld();
+test('dice, walls, and floor use fixed 80% restitution',()=>{
+  const {world,physicsMaterial,wallMaterial}=createPhysicsWorld();
   const diceContact=world.getContactMaterial(physicsMaterial,physicsMaterial);
   const wallContact=world.getContactMaterial(physicsMaterial,wallMaterial);
-  for(const [input,expected] of [[.8,.8],[0,0],[1.2,1.2],[2,1.2],[-1,0]]){
-    assert.equal(setBounce(input),expected);
-    assert.equal(world.defaultContactMaterial.restitution,expected);
-    assert.equal(diceContact.restitution,expected);
-    assert.equal(wallContact.restitution,expected);
-    assert.equal(diceContact.friction,.3);
-    assert.equal(wallContact.friction,0);
-  }
-  setBounce(.65);assert.equal(setBounce(NaN),.65);
+  assert.equal(world.defaultContactMaterial.restitution,.8);
+  assert.equal(diceContact.restitution,.8);
+  assert.equal(wallContact.restitution,.8);
+  assert.equal(diceContact.friction,.3);
+  assert.equal(wallContact.friction,0);
 });

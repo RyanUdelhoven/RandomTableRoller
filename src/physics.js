@@ -28,15 +28,7 @@ export function createPhysicsWorld() {
   });
   world.addContactMaterial(diceContact);
   world.addContactMaterial(wallContact);
-  function setBounce(value) {
-    if (!Number.isFinite(value)) return world.defaultContactMaterial.restitution;
-    const bounce = Math.max(0, Math.min(1.2, value));
-    world.defaultContactMaterial.restitution = bounce;
-    diceContact.restitution = bounce;
-    wallContact.restitution = bounce;
-    return bounce;
-  }
-  return { world, physicsMaterial, wallMaterial, setBounce };
+  return { world, physicsMaterial, wallMaterial };
 }
 
 export function setViewportBounds(world, wallMaterial, width, depth, previous = []) {

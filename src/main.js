@@ -32,19 +32,7 @@ const camera=new THREE.OrthographicCamera(-width/2,width/2,depth/2,-depth/2,.1,1
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(0,0);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;$('scene').appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xfff8e8,0x7b8270,2));const light=new THREE.DirectionalLight(0xfff7e8,2.8);light.position.set(-6,18,-5);light.castShadow=true;light.shadow.mapSize.set(2048,2048);light.shadow.camera.left=-30;light.shadow.camera.right=30;light.shadow.camera.top=30;light.shadow.camera.bottom=-30;light.shadow.normalBias=.015;scene.add(light);
 const shadowFloor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.ShadowMaterial({opacity:.14}));shadowFloor.rotation.x=-Math.PI/2;shadowFloor.receiveShadow=true;scene.add(shadowFloor);
-const {world,physicsMaterial,wallMaterial,setBounce}=createPhysicsWorld();
-const bounceStorageKey='good-fortune.bounce';
-function updateBounce(value,save=false){
- const bounce=setBounce(value);
- $('bounce').value=String(bounce);
- $('bounce-value').textContent=`${Math.round(bounce*100)}%`;
- $('bounce').setAttribute('aria-valuetext',`${Math.round(bounce*100)} percent bounce`);
- if(save)try{localStorage.setItem(bounceStorageKey,String(bounce));}catch{}
-}
-let savedBounce=.8;
-try{const saved=localStorage.getItem(bounceStorageKey);if(saved!==null&&Number.isFinite(Number(saved)))savedBounce=Number(saved);}catch{}
-updateBounce(savedBounce);
-$('bounce').addEventListener('input',e=>updateBounce(Number(e.target.value),true));
+const {world,physicsMaterial,wallMaterial}=createPhysicsWorld();
 let boundaries=[];
 function bounds(){boundaries=setViewportBounds(world,wallMaterial,width,depth,boundaries);}
 // An open, tapered leather cup with a real interior and raised stitching.

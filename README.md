@@ -66,8 +66,8 @@ Each new die gets a unique, randomly seeded black-and-red marble material before
 it is shown. The pattern remains fixed through that roll. Warm ivory numerals
 with dark outlines retain a common font scale across all dice.
 
-The sidebar **Bounce** slider adjusts restitution live from 0 to 1.2 for dice,
-floor, and walls. It starts at 0.8 and saves your choice in this browser. Floor and dice friction is 0.3. Damping uses engine defaults.
+Dice, floor, and walls use fixed restitution of 0.8 (80%). Floor and dice friction
+is 0.3. Damping uses engine defaults.
 Physics runs at 120 Hz, with 120 solver iterations and 1e-7 tolerance. Sleep requires
 0.75 seconds below a combined movement threshold of 0.15. No nudges or orientation
 corrections are applied. The initial horizontal throw has a 50% speed boost.
