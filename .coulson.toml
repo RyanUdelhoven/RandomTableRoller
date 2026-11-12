@@ -1,3 +1,6 @@
 name = "randomtableroller"
 domain = "randomtableroller"
-kind = "procfile"
+kind = "docker"
+service = "web"
+compose_file = "compose.yml"
+port = 3001

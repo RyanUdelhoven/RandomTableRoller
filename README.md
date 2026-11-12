@@ -100,11 +100,15 @@ alongside the units die. The maximum remains 12 physical dice per table.
 
 ## Coulson
 
-With Coulson running and dependencies installed, open
+With Coulson and the Docker engine running, open
 http://randomtableroller.coulson.local:18080/ to start RandomTableRoller automatically.
-Coulson runs the Vite development server on a dynamically allocated loopback port.
-The Procfile uses the installed Codex Node 24 runtime explicitly because the
-system Node 20.3 cannot run Vite 7. Update that path if the runtime moves.
+Coulson manages the Docker Compose `web` service. The image builds the app with
+Node 22 and serves the built files with nginx as a non-root user. It publishes
+`127.0.0.1:3001` to container port `8080`; the browser bookmark stays unchanged.
+Host port 3001 is recorded in `~/.codex/local-ports/ports.sqlite3`.
+No host Node installation is required for this mode. Local `npm run dev` remains
+available for development. After source changes, stop the app with Coulson, run
+`docker compose build web`, then revisit the bookmark to start the updated image.
 The project directory is `/Users/ryanudelhoven/development/projects/RandomTableRoller`.
 
 ```sh

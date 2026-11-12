@@ -1,0 +1,9 @@
+name: randomtableroller
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:3001:8080"
+    init: true
+    security_opt:
+      - no-new-privileges:true
