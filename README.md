@@ -15,7 +15,7 @@ Build with `npm run build`. Run checks with `npm test`.
 
 ## Tables
 
-Choose **All tables**, **Encounters**, **NPCs**, **Treasure**, **Other**, or one of the four book categories in the sidebar.
+Choose **All tables** or one of the four book categories in the sidebar.
 Compact cards show each table's title, description, and required dice in a grid.
 Selecting a card moves it to the top-left and fades the others. Its cup loads on
 that card. Drag the cup and release to throw. **All cards** returns to browsing.
