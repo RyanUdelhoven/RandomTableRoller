@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import * as CANNON from 'cannon-es';
 import * as THREE from 'three';
 import { polyhedron, faceLabelLayout } from '../src/dice.js';
-import { randomOrientation, createPhysicsWorld, createRollingShape, rollingSpawn, rollingDiceScale, setViewportBounds, physicsTimeStep, collisionShellScale, sleepSpeedLimit, sleepTimeLimit, throwSpeedMultiplier } from '../src/physics.js';
+import { randomOrientation, createPhysicsWorld, createRollingShape, rollingSpawn, rollingDiceScale, rollingDiceRadius, setViewportBounds, physicsTimeStep, collisionShellScale, sleepSpeedLimit, sleepTimeLimit, throwSpeedMultiplier, diceLinearDamping, diceAngularDamping } from '../src/physics.js';
 
 const sides = [4, 6, 8, 10, 12, 20];
 const models = new Map(sides.map(n => [n, polyhedron(n)]));
@@ -38,7 +38,7 @@ function simulate({ count, seed, width, depth, speed, height = 2.2 }) {
   const { world, physicsMaterial, wallMaterial } = createPhysicsWorld();
   setViewportBounds(world, wallMaterial, width, depth);
   const bodies = Array.from({ length: count }, (_, i) => {
-    const body = new CANNON.Body({ mass: 1, sleepSpeedLimit, sleepTimeLimit, material: physicsMaterial, shape: createRollingShape(models.get(sides[i % 6]).shape) });
+    const body = new CANNON.Body({ mass: 1, sleepSpeedLimit, sleepTimeLimit, linearDamping: diceLinearDamping, angularDamping: diceAngularDamping, material: physicsMaterial, shape: createRollingShape(models.get(sides[i % 6]).shape) });
     body.position.copy(rollingSpawn(i,count,width,depth));
     body.position.y += height - 2.2;
     body.quaternion.copy(randomOrientation(random));
@@ -118,11 +118,18 @@ test('enlarged dice spawn separated and inside the viewport, including near corn
   for(const [width,depth] of [[9.3,11.2],[6,8],[20,12]]){
     const positions=Array.from({length:12},(_,i)=>rollingSpawn(i,12,width,depth,{x:width/2,z:-depth/2}));
     for(let i=0;i<positions.length;i++){
-      assert.ok(Math.abs(positions[i].x)<width/2-1.3);
-      assert.ok(Math.abs(positions[i].z)<depth/2-1.3);
-      for(let j=0;j<i;j++)assert.ok(positions[i].distanceTo(positions[j])>=2.69);
+      assert.ok(Math.abs(positions[i].x)<width/2-rollingDiceRadius);
+      assert.ok(Math.abs(positions[i].z)<depth/2-rollingDiceRadius);
+      for(let j=0;j<i;j++)assert.ok(positions[i].distanceTo(positions[j])>=2*rollingDiceRadius+.099);
     }
   }
+});
+
+test('the collision buffer surrounds every rotating die and twelve dice stop promptly',()=>{
+  for (const model of models.values()) for (const vertex of createRollingShape(model.shape).vertices) {
+    assert.ok(vertex.length() <= rollingDiceRadius, 'spawn spacing includes the complete buffered collider');
+  }
+  assert.ok(simulate({count:12,seed:1,width:20,depth:12,speed:6}) < 12, 'the seeded crowded roll no longer lingers');
 });
 
 test('random starting rotations are normalized and distribute directions evenly',()=>{
