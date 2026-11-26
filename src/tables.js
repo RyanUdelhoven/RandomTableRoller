@@ -4,6 +4,7 @@ const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<'
 const storageKey = 'random-table-roller.tables.v1';
 const legacyStorageKey = 'good-fortune.tables.v1';
 const icons = { 'Dice picker':'⚄', 'All tables':'▦', Encounters:'⌖', NPCs:'♧', Treasure:'◇', Other:'✳' };
+const libraryCategories = categories.filter(name => !['Encounters', 'NPCs', 'Treasure', 'Other'].includes(name));
 
 export function mountTables(api) {
   const nav = document.getElementById('app-nav'), page = document.getElementById('page-content'), results = document.getElementById('roll-results'), picker = document.getElementById('dice-picker');
@@ -22,7 +23,7 @@ export function mountTables(api) {
     const message = page.querySelector('.storage-message'); if (message) message.textContent = notice;
   }
   function renderNav() {
-    nav.innerHTML = `<button class="nav-item nav-picker" data-route="Dice picker" data-locked ${route === 'Dice picker' ? 'aria-current="page"' : ''}><span class="nav-icon">⚄</span>Dice picker</button><p class="nav-label">YOUR TABLE LIBRARY</p>${['All tables', ...categories].map(name => `<button class="nav-item" data-route="${escape(name)}" data-locked ${route === name ? 'aria-current="page"' : ''}><span class="nav-icon">${icons[name] || '▤'}</span><span class="nav-title">${escape(name)}</span><span class="nav-count">${tables.filter(t => name === 'All tables' || t.category === name).length}</span></button>`).join('')}`;
+    nav.innerHTML = `<button class="nav-item nav-picker" data-route="Dice picker" data-locked ${route === 'Dice picker' ? 'aria-current="page"' : ''}><span class="nav-icon">⚄</span>Dice picker</button><p class="nav-label">YOUR TABLE LIBRARY</p>${['All tables', ...libraryCategories].map(name => `<button class="nav-item" data-route="${escape(name)}" data-locked ${route === name ? 'aria-current="page"' : ''}><span class="nav-icon">${icons[name] || '▤'}</span><span class="nav-title">${escape(name)}</span><span class="nav-count">${tables.filter(t => name === 'All tables' || t.category === name).length}</span></button>`).join('')}`;
     updateBusy();
   }
   function updateBusy() {
