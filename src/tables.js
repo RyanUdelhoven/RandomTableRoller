@@ -1,5 +1,7 @@
 import './tables.css';
 import { starterTables, categories, tableDice, mergeBundledTables, parseRows, rowsToText, rangeLabel, validateSavedTables, buildRollPlan, resolveRollPlan } from './table-model.js';
+import { getBook } from './book-model.js';
+import { mountBookView } from './book-view.js';
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const storageKey = 'random-table-roller.tables.v1';
 const legacyStorageKey = 'good-fortune.tables.v1';
@@ -17,6 +19,7 @@ export function mountTables(api) {
     }
   } catch { notice = 'Saved tables could not be read. Starter tables are shown; stored data has not been changed.'; }
   const selected = () => tables.find(t => t.id === selectedId);
+  const bookView = mountBookView({ api, page, getTables: () => tables, onEdit: table => { selectedId = table.id; openEditor(table); } });
   function persist() {
     try { localStorage.setItem(storageKey, JSON.stringify({ tables })); notice = ''; }
     catch { notice = 'Your browser could not save these tables. Keep this page open to retain your changes.'; }
@@ -27,7 +30,7 @@ export function mountTables(api) {
     updateBusy();
   }
   function updateBusy() {
-    document.querySelectorAll('[data-locked]').forEach(button => button.disabled = busy);
+    document.querySelectorAll('[data-locked]').forEach(button => button.disabled = busy || button.hasAttribute('data-unavailable'));
     const hint = page.querySelector('.table-card.selected .card-footer-note');
     if (hint) hint.textContent = busy ? (rollPhase === 'arranging' ? 'Gathering your results…' : 'Dice rolling…') : resolved ? 'Your results are below' : 'Cup loaded · drag to roll';
   }
@@ -43,7 +46,9 @@ export function mountTables(api) {
   function renderPage() {
     const custom = route === 'Dice picker';
     document.getElementById('workspace').classList.toggle('custom-mode', custom);
+    document.getElementById('workspace').classList.toggle('book-mode', !!getBook(route));
     picker.hidden = !custom;
+    if (getBook(route)) { bookView.open(route); return; }
     if (custom) {
       page.innerHTML = '<section class="custom-intro"><p class="eyebrow">THE DICE PLAYGROUND</p><h1>Your dice.<br>Your rules.</h1><p>Choose your dice below. Load the cup, then drag and release to roll.</p><p class="status-note" role="status"></p></section>';
     } else {
@@ -56,12 +61,15 @@ export function mountTables(api) {
   function clearResults() { results.hidden = true; results.innerHTML = ''; resolved = null; pending = null; resultPage = 0; document.getElementById('workspace').classList.remove('has-results'); }
   function navigate(name) {
     if (busy) return;
+    bookView.close();
     api.clearRoll(); route = name; selectedId = null; search = ''; loadedPlan = null; clearResults();
+    document.getElementById('workspace').classList.remove('table-focused');
     renderNav(); renderPage();
     if (name === 'Dice picker') api.enterCustom();
   }
   function selectTable(id) {
     if (busy) return;
+    if (bookView.active) { bookView.chooseTable(id); return; }
     const table = tables.find(t => t.id === id); if (!table) return;
     const before = [...page.querySelectorAll('[data-select]')].find(el => el.dataset.select === id)?.closest('article').getBoundingClientRect();
     clearResults(); selectedId = id; renderCards();
@@ -155,18 +163,18 @@ export function mountTables(api) {
         try { return { id: field.dataset.rollId, label, sides, rows: parseRows(field.querySelector('textarea').value, sides) }; }
         catch (error) { throw new Error(`${label}: ${error.message}`); }
       });
-      const table = validateSavedTables([{ ...(editingId ? selected() : {}), id: editingId || crypto.randomUUID(), name, description: form.elements.description.value.trim(), category: form.elements.category.value, rolls }])[0];
+      const table = validateSavedTables([{ ...(editingId ? tables.find(t => t.id === editingId) : {}), id: editingId || crypto.randomUUID(), name, description: form.elements.description.value.trim(), category: form.elements.category.value, rolls }])[0];
       if (editingId) tables = tables.map(t => t.id === editingId ? table : t); else tables.push(table);
       persist(); dialog.close(); navigate(table.category); selectTable(table.id);
     } catch (error) { dialog.querySelector('.form-error').textContent = error.message; }
   });
   window.addEventListener('dice:state', e => { busy = e.detail.busy; rollPhase = e.detail.phase; updateBusy(); });
-  window.addEventListener('dice:loaded', e => { loadedPlan = e.detail.plan; clearResults(); setStatus('Cup loaded. Drag and release to roll.'); });
-  window.addEventListener('dice:cleared', () => { loadedPlan = null; clearResults(); setStatus('Choose your dice below, then load the cup.'); });
+  window.addEventListener('dice:loaded', e => { loadedPlan = e.detail.plan; if (bookView.active) return; clearResults(); setStatus('Cup loaded. Drag and release to roll.'); });
+  window.addEventListener('dice:cleared', () => { loadedPlan = null; if (bookView.active) return; clearResults(); setStatus('Choose your dice below, then load the cup.'); });
   window.addEventListener('dice:selection', () => setStatus('Selection changed. Load the cup to apply it.'));
-  window.addEventListener('dice:started', e => { pending = { plan: e.detail.plan, context: e.detail.context }; resolved = null; results.hidden = true; setStatus('Rolling… let the dice decide.'); });
-  window.addEventListener('dice:resolved', e => { if (pending) renderResults(e.detail); });
-  window.addEventListener('dice:complete', () => { setStatus('All settled. Roll again whenever you’re ready.'); });
+  window.addEventListener('dice:started', e => { if (bookView.active) return; pending = { plan: e.detail.plan, context: e.detail.context }; resolved = null; results.hidden = true; setStatus('Rolling… let the dice decide.'); });
+  window.addEventListener('dice:resolved', e => { if (!bookView.active && pending) renderResults(e.detail); });
+  window.addEventListener('dice:complete', () => { if (!bookView.active) setStatus('All settled. Roll again whenever you’re ready.'); });
   renderNav(); renderPage();
   return { getLoadedPlan: () => loadedPlan };
 }

@@ -15,7 +15,8 @@ Build with `npm run build`. Run checks with `npm test`.
 
 ## Tables
 
-Choose **All tables** or one of the four book categories in the sidebar.
+Choose **All tables** for the flat library, or a book category for its guided generator.
+The All tables view keeps the existing independent-table workflow below.
 Compact cards show each table's title, description, and required dice in a grid.
 Selecting a card moves it to the top-left and fades the others. Its cup loads on
 that card. Drag the cup and release to throw. **All cards** returns to browsing.
@@ -54,7 +55,7 @@ a completed roll. Optional synthesized collision sounds are available.
 
 An overhead transparent renderer places the dice over the webpage. Invisible floor
 and vertical boundary planes contain them. Walls have no friction, ledges, or ceiling.
-Dice and colliders have narrow edge/corner bevels. Collision shells are 2.5% larger
+Dice and colliders have narrow edge/corner bevels. Collision shells are 12% larger
 than the mesh. Numbered outcomes exclude bevel faces. The D4 has four elongated numbered sides
 and tapered, unnumbered ends. All numerals use one physical font scale derived from the D20. The reference
 scale fits an 80% inset on every D20 face, including two-digit values, and is
@@ -67,9 +68,10 @@ it is shown. The pattern remains fixed through that roll. Warm ivory numerals
 with dark outlines retain a common font scale across all dice.
 
 Dice, floor, and walls use fixed restitution of 0.8 (80%). Floor and dice friction
-is 0.3. Damping uses engine defaults.
+is 0.3. Dice use linear damping of 0.70 and angular damping of 0.75 so throws
+lose motion sooner. Spawn spacing includes the enlarged collision buffer.
 Physics runs at 120 Hz, with 120 solver iterations and 1e-7 tolerance. Sleep requires
-0.75 seconds below a combined movement threshold of 0.15. No nudges or orientation
+0.5 seconds below a combined movement threshold of 0.15. No nudges or orientation
 corrections are applied. The initial horizontal throw has a 50% speed boost.
 
 Sleeping dice stop participating in collisions; once all are at rest, they move to
@@ -93,6 +95,54 @@ Categories use “Knock knock!”, “Strange Growings On”, “Don't Touch Tha
 “Likely Suspects”. Existing saved categories migrate to these shorter labels. Book tables
 include source page credits and bonus notes. Newly bundled tables appear in
 existing libraries without replacing saved edits or custom tables.
+
+### Book generators
+
+Each book opens with **Random encounter · D10**, **Choose an encounter**, and
+its separately named D100 lists. The physical D10 chooses the numbered encounter,
+with an explicit mapping to its PDF page pair. **Continue** opens the spread with
+its dice already loaded; choose optional bonuses or throw immediately. The completed narrative
+fills its blanks using stable roll IDs and highlights the inserted text. Individual
+die values remain visible below it; **Roll details** shows their named results. Rerolling the encounter keeps the spread; rolling a
+new encounter returns to the D10 selection stage.
+
+Bonuses default to off. Extra dice, repeated fields, second encounters, narrative
+twists, and daily rolls use separate actions. Adding or rerolling a bonus preserves
+the original story. **Copy result** includes the completed prose, individual rolls,
+bonuses, selection, and source pages. Results are session-only; table edits still
+use the existing local-storage library.
+
+Each of the 40 encounter pages includes all five printed examples as separate,
+slightly rotated cards scattered behind the central rolling area. Card placement
+is randomized on entry and stays stable during a roll. Rotated corners remain inside
+the viewport; placement prefers avoiding the foreground and other cards. Cards can
+overlap when space is tight. Compact cards open a paged reader for the full example.
+Reference tables appear side by side in a dialog, with table/row pages on smaller screens.
+Completed narratives have explicit word-wrapped lines of at most 30 characters,
+including when copied. The D10 result remains large and centered above a highlighted
+selected-encounter panel until the user continues; **Reroll** stays beside Continue.
+The workbench fits the viewport without scrolling. A compact toolbar replaces the
+large heading; bonuses, sources and references use paged dialogs. Long stories use
+pages as needed while preserving the 30-character line cap. All tables and the custom dice picker retain
+their existing layouts and saved data.
+
+Ready dice use three times their former visual scale, with a wider, taller cup
+that grows for the loaded dice count. The entire assembly fits down together on
+small surfaces. The D10 is a trapezohedron with ten kite faces and an approximately
+45:55 width-to-height profile. Rolling size and the other dice
+shapes stay as before.
+
+Book 3 includes a trading-sequence reference with links to the encounters. Book 4
+includes the criminal-hierarchy roles. Its diagram reverses markers 7 and 8;
+selection consistently follows the numbered encounter pages.
+
+Two optional source interpretations remain pending: books 1–2's **2D12 page
+variation**, and Book 3's undefined **ELSEWHERE** bonus. Their controls remain
+disabled rather than selecting an invented rule. The D10 workflow, other bonuses,
+and D100 lists work independently of these choices.
+
+The source audit and explicit metadata live in `src/book-definitions.js`, with
+200 printed examples in `src/book-examples.js`. No original PDFs are bundled.
 
 A D100 roll loads two D10s assigned as tens and units before rolling. Face 10
 counts as digit 0, and 00 means 100. The result shows the combined D100 lookup
