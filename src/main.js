@@ -4,7 +4,8 @@ import * as CANNON from 'cannon-es';
 import { makeDie } from './dice.js';
 import { numeralInk, diceIconColor } from './dice-material.js';
 import { mountTables } from './tables.js';
-import { randomOrientation, createPhysicsWorld, createRollingShape, rollingSpawn, rollingDiceScale, rollingDiceRadius, setViewportBounds, physicsTimeStep, maxPhysicsSubSteps, sleepSpeedLimit, sleepTimeLimit, throwSpeedMultiplier } from './physics.js';
+import { cupPresentation } from './book-layout.js';
+import { randomOrientation, createPhysicsWorld, createRollingShape, rollingSpawn, rollingDiceScale, rollingDiceRadius, setViewportBounds, physicsTimeStep, maxPhysicsSubSteps, sleepSpeedLimit, sleepTimeLimit, throwSpeedMultiplier, diceLinearDamping, diceAngularDamping } from './physics.js';
 const $ = id => document.getElementById(id);
 const styles = [
  {sides:4,color:diceIconColor,ink:numeralInk,count:0},
@@ -60,9 +61,13 @@ function refreshPlacement(){
   }
   if(!rect){cup.visible=false;dice.forEach(d=>d.mesh.visible=false);return;}
   const visible=rect.bottom===undefined||rect.bottom>0&&rect.top<innerHeight;
-  cup.visible=visible;const scale=Math.max(.2,Math.min(.9,(rect.width-8)/132,(rect.height-8)/132));cup.scale.setScalar(scale);
+  const reference=loadedContext.bookMode?112:Math.min(rect.width,rect.height);
+  const scale=Math.max(.2,Math.min(.9,(reference-8)/132));
+  const available=Math.min(innerWidth-$('workspace').getBoundingClientRect().left-24,innerHeight-100,rect.width-8,rect.height-8);
+  const presentation=cupPresentation(dice.length,scale,available);
+  cup.visible=visible;cup.scale.set(presentation.cupRadius,presentation.cupHeight,presentation.cupRadius);
   cup.position.copy(screenPoint(rect.left+rect.width/2,rect.top+rect.height/2));cup.position.y=.05;
-  dice.forEach((d,i)=>{const a=i*2.4,r=.18*Math.sqrt(i);d.mesh.visible=visible;d.mesh.scale.setScalar(.55*scale);d.mesh.position.set(cup.position.x+Math.cos(a)*r*scale,.05+(.4+i*.075)*scale,cup.position.z+Math.sin(a)*r*scale);});
+  dice.forEach((d,i)=>{const a=i*2.4,r=.6*Math.sqrt(i);d.mesh.visible=visible;d.mesh.scale.setScalar(presentation.diceScale);d.mesh.position.set(cup.position.x+Math.cos(a)*r*presentation.baseScale,.05+(1.1+i*.08)*presentation.baseScale,cup.position.z+Math.sin(a)*r*presentation.baseScale);});
  }else if(phase==='settled')updateGatherTargets(true);
 }
 function disposeDice(){
@@ -96,7 +101,7 @@ function throwDice(vx=6,vz=-5){
  dice.forEach((d,i)=>{
   d.mesh.visible=true;d.mesh.scale.setScalar(rollingDiceScale);
   const spawn=rollingSpawn(i,dice.length,width,depth,cup.position);
-  const b=new CANNON.Body({mass:1,sleepSpeedLimit,sleepTimeLimit,shape:createRollingShape(d.model.shape),material:physicsMaterial,position:spawn});
+  const b=new CANNON.Body({mass:1,sleepSpeedLimit,sleepTimeLimit,linearDamping:diceLinearDamping,angularDamping:diceAngularDamping,shape:createRollingShape(d.model.shape),material:physicsMaterial,position:spawn});
   b.quaternion.copy(randomOrientation());
   b.velocity.set(THREE.MathUtils.clamp(vx,-20,20)*throwSpeedMultiplier+(Math.random()-.5)*3,2+Math.random()*2,THREE.MathUtils.clamp(vz,-20,20)*throwSpeedMultiplier+(Math.random()-.5)*3);
   b.angularVelocity.set((Math.random()-.5)*22,(Math.random()-.5)*22,(Math.random()-.5)*22);
@@ -116,7 +121,7 @@ function updateGatherTargets(snap=false){
   const slot=slots.get(d.assignment.id);if(!slot){d.mesh.visible=false;continue;}
   d.mesh.visible=true;
   const rect=slot.getBoundingClientRect();
-  d.target=screenPoint(rect.left+rect.width/2,rect.top+rect.height/2);d.targetScale=Math.min(.8,Math.min(rect.width,rect.height)/100);d.target.y=.8*d.targetScale;
+  d.target=screenPoint(rect.left+rect.width/2,rect.top+rect.height/2);d.targetScale=Math.min(slot.classList.contains('selector-die')?1.6:.8,Math.min(rect.width,rect.height)/100);d.target.y=.8*d.targetScale;
   if(snap){d.mesh.position.copy(d.target);d.mesh.scale.setScalar(d.targetScale);d.mesh.visible=rect.bottom>0&&rect.bottom<=($('dice-picker').hidden?innerHeight:$('dice-picker').getBoundingClientRect().top-8);}
  }
 }
@@ -164,5 +169,5 @@ function animate(now){
  renderer.render(scene,camera);
 }
 resize();renderPicker();
-mountTables({loadDice,clearRoll,enterCustom:loadCustom,reload,refreshPlacement});
+mountTables({loadDice,clearRoll,enterCustom:loadCustom,reload,refreshPlacement,throwDice});
 document.fonts.ready.then(refreshPlacement);requestAnimationFrame(animate);

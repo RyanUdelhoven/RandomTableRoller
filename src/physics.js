@@ -5,10 +5,12 @@ export const wallRestitution = .8;
 export const contactFriction = .3;
 export const throwSpeedMultiplier = 1.5;
 export const rollingDiceScale = 1.5;
-export const rollingDiceRadius = 1.3;
-export const collisionShellScale = 1.025;
+export const rollingDiceRadius = 1.5;
+export const collisionShellScale = 1.12;
+export const diceLinearDamping = .7;
+export const diceAngularDamping = .75;
 export const sleepSpeedLimit = .15;
-export const sleepTimeLimit = .75;
+export const sleepTimeLimit = .5;
 export const physicsTimeStep = 1 / 120;
 export const maxPhysicsSubSteps = 8;
 

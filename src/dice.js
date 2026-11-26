@@ -36,7 +36,11 @@ export function polyhedron(sides) {
     const antiprism=[];
     for(let i=0;i<5;i++)for(let row=0;row<2;row++){const a=(i+row*.5)*Math.PI*2/5;antiprism.push(new THREE.Vector3(Math.cos(a),row?.55:-.55,Math.sin(a)));}
     points=hull(antiprism).map(f=>f.normal.clone().divideScalar(f.normal.dot(f.center)));
-    const max=Math.max(...points.map(p=>p.length()));points.forEach(p=>p.multiplyScalar(.74/max));
+    // Ten equal kite faces with a slightly taller 45:55 width-to-height profile.
+    const radial=Math.max(...points.map(p=>Math.hypot(p.x,p.z))),height=Math.max(...points.map(p=>Math.abs(p.y)));
+    // Allow for the bevel shortening the two poles more than the equator.
+    const halfWidth=.74,halfHeight=.934;
+    points.forEach(p=>{p.x*=halfWidth/radial;p.z*=halfWidth/radial;p.y*=halfHeight/height;});
   }else{const p=geometry.attributes.position;for(let i=0;i<p.count;i++){const v=new THREE.Vector3().fromBufferAttribute(p,i);if(!points.some(q=>q.distanceTo(v)<1e-5))points.push(v);}geometry.dispose();}
   const hullFaces=hull(points);
   const faces=hullFaces.filter(f=>sides!==4||Math.abs(f.normal.y)<1e-5).map(f=>({...f,vertices:f.ids.map(id=>points[id].clone())}));
@@ -46,7 +50,7 @@ export function polyhedron(sides) {
   const bevelFaces=hull(bevelPoints),positions=[];
   for(const f of bevelFaces)for(let i=1;i<f.ids.length-1;i++)for(const id of [f.ids[0],f.ids[i],f.ids[i+1]])positions.push(...bevelPoints[id].toArray());
   const meshGeometry=new THREE.BufferGeometry();meshGeometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));meshGeometry.computeVertexNormals();
-  // A tight invisible shell, 2.5% larger than the visible mesh, leaves a tiny contact gap.
+  // The enlarged invisible shell keeps a visible gap between contacting dice.
   const shape=new CANNON.ConvexPolyhedron({vertices:bevelPoints.map(p=>new CANNON.Vec3(p.x*collisionShellScale,p.y*collisionShellScale,p.z*collisionShellScale)),faces:bevelFaces.map(f=>f.ids)});
   return {geometry:meshGeometry,shape,faces,points:bevelPoints};
 }
